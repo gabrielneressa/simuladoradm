@@ -450,7 +450,7 @@
             const maxC = seg.creditos[seg.creditos.length - 1];
             creditRange.min = minC;
             creditRange.max = maxC;
-            creditRange.step = currentSegment === 'imoveis' ? 20000 : 5000;
+            creditRange.step = currentSegment === 'imoveis' ? 10000 : 5000;
             if (currentCredit < minC || currentCredit > maxC) currentCredit = seg.creditoPadrao;
             creditRange.value = currentCredit;
             minCreditLabel.textContent = formatMoney(minC);
