@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulador Ademicon</title>
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <title>Simulador Ademicon Sênior v6.5</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -47,11 +46,11 @@
             <!-- Topo / Header -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Simulador Ademicon</h1>
+                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Simulador Ademicon Sênior</h1>
                     <p class="text-xs text-slate-500 font-medium">Consórcio de Investimentos e Crédito Planejado</p>
                 </div>
                 <div class="bg-ademicon-red/10 border border-ademicon-red/20 text-ademicon-red px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider">
-                    Simulador não oficial
+                    v6.5 Oficial
                 </div>
             </div>
 
@@ -294,8 +293,8 @@
                 prazoTotal: 48,            // usado nos cálculos
                 prazoExibicao: 50,         // apenas informativo
                 creditos: [15000, 20000, 25000, 30000],
-                creditoRef: 15000,
-                creditoPadrao: 15000,
+                creditoRef: 30000,
+                creditoPadrao: 30000,
                 multBase: 1.242,
                 parcelaIntegralRef: 776.22,
                 temReduzida: true,
@@ -313,8 +312,8 @@
                 prazoTotal: 52,            // usado nos cálculos
                 prazoExibicao: 60,         // apenas informativo
                 creditos: [15000, 20000, 25000, 30000],
-                creditoRef: 15000,
-                creditoPadrao: 15000,
+                creditoRef: 30000,
+                creditoPadrao: 30000,
                 multBase: 1.282,
                 parcelaIntegralRef: 739.62,
                 temReduzida: false,
@@ -333,8 +332,8 @@
                 prazoExibicao: 90,
                 mostrarParcelaMinima: false,
                 creditos: Array.from({ length: 63 }, (_, i) => 40000 + i * 5000), // 40 mil a 350 mil, de 5 em 5 mil
-                creditoRef: 40000,
-                creditoPadrao: 40000,
+                creditoRef: 60000,
+                creditoPadrao: 60000,
                 multBase: 1.162,
                 parcelaIntegralRef: 774.66,
                 temReduzida: true,
@@ -351,7 +350,7 @@
                 nome: "Imóveis",
                 prazoTotal: 220,
                 prazoExibicao: 220,
-                creditos: Array.from({ length: 47 }, (_, i) => 80000 + i * 10000), // 80 mil a 1 milhão, de 10 em 10 mil
+                creditos: Array.from({ length: 47 }, (_, i) => 80000 + i * 20000), // 80 mil a 1 milhão, de 20 em 20 mil
                 creditoRef: 80000,
                 creditoPadrao: 80000,
                 multBase: 1.242,
@@ -370,7 +369,7 @@
 
         // Estado do Simulador
         let currentSegment = 'servicos';
-        let currentCredit = 15000;
+        let currentCredit = 30000;
         let currentTipoParcela = 'reduzida';
         let currentMesContemplacao = 1;
         let useLanceEmbutido = true;
@@ -451,7 +450,7 @@
             const maxC = seg.creditos[seg.creditos.length - 1];
             creditRange.min = minC;
             creditRange.max = maxC;
-            creditRange.step = currentSegment === 'imoveis' ? 10000 : 5000;
+            creditRange.step = currentSegment === 'imoveis' ? 20000 : 5000;
             if (currentCredit < minC || currentCredit > maxC) currentCredit = seg.creditoPadrao;
             creditRange.value = currentCredit;
             minCreditLabel.textContent = formatMoney(minC);
@@ -611,7 +610,7 @@
             }
 
             document.getElementById('labelParcelaContemplacao').textContent = `Parcela após contemplação (${M}º mês):`;
-            document.getElementById('resParcelaPosContemplacao').textContent = '' + formatMoney(parcelaPosContemplacao);
+            document.getElementById('resParcelaPosContemplacao').textContent = (aplicouMinima && seg.mostrarParcelaMinima !== false ? '(parcela mínima) ' : '') + formatMoney(parcelaPosContemplacao);
             document.getElementById('descInfoPosContemplacao').textContent = (aplicouMinima && seg.mostrarParcelaMinima !== false)
                 ? 'Parcela mínima do segmento aplicada (o abatimento do lance ultrapassou o piso).'
                 : (valorLance > 0 ? 'Saldo remanescente (já descontado o lance) diluído nos meses restantes.' : 'Saldo remanescente diluído nos meses restantes.');
